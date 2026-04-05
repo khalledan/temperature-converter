@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guess Game</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+      background-color: #f4f4f4;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      width: 300px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    #score {
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>🎯 Guess The Number</h2>
+    <p id="range"></p>
+
+    <input type="number" id="input" placeholder="Enter number"/>
+    <br>
+
+    <button id="guessBtn">Guess</button>
+    <button id="restartBtn">Restart</button>
+
+    <p id="message"></p>
+    <p id="score"></p>
+  </div>
+
+  <script>
+    const min = 1;
+    const max = 100;
+
+    const input = document.getElementById("input");
+    const guessBtn = document.getElementById("guessBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const message = document.getElementById("message");
+    const score = document.getElementById("score");
+    const range = document.getElementById("range");
+
+    let random;
+    let attempts;
+    let running;
+
+    function startGame() {
+      random = Math.floor(Math.random() * (max - min + 1)) + min;
+      attempts = 0;
+      running = true;
+
+      message.textContent = "";
+      score.textContent = "Attempts: 0";
+      input.value = "";
+      range.textContent = `Guess a number between ${min} and ${max}`;
+    }
+
+    guessBtn.addEventListener("click", () => {
+      if (!running) return;
+
+      let guess = Number(input.value);
+
+      if (isNaN(guess) || guess < min || guess > max) {
+        message.textContent = "❌ Enter a valid number!";
+        return;
+      }
+
+      attempts++;
+
+      if (guess < random) {
+        message.textContent = "📉 Too low!";
+      } else if (guess > random) {
+        message.textContent = "📈 Too high!";
+      } else {
+        message.textContent = `✅ Correct! The number was ${random}`;
+        running = false;
+      }
+
+      score.textContent = `Attempts: ${attempts}`;
+    });
+
+    restartBtn.addEventListener("click", startGame);
+
+    // Start game on load
+    startGame();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>checked</title>
+  </head>
+  <body>
+    <input type="checkbox" id="Mycheckbox" name="visa" />
+    <label for="">Subscribe</label> <br /><br />
+
+    <input type="radio" id="visaBtn" name="visa" />
+    <label for="visaBtn">Visa</label> <br />
+
+    <input type="radio" id="mastercardBtn" name="visa" />
+    <label for="mastercardBtn">MasterCrd</label> <br />
+
+    <input type="radio" id="paypalBtn" name="visa" />
+    <label for="paypalBtn">Paypal</label> <br /> <br>
+
+    <input type="submit" id="Mysubmit" />
+
+    <h1 id="checkResult"></h1>
+    <h2 id="radioResult"></h2>
+
+    <script>
+      const Mycheckbox = document.getElementById("Mycheckbox");
+      const visaBtn = document.getElementById("visaBtn");
+      const mastercardBtn = document.getElementById("mastercardBtn");
+      const Mysubmit = document.getElementById("Mysubmit");
+      const paypalBtn = document.getElementById("paypalBtn");
+      const checkResult = document.getElementById("checkResult");
+      const radioResult = document.getElementById("radioResult");
+      Mysubmit.onclick= function() {
+        if(Mycheckbox.checked){
+            checkResult.textContent="u have been subscried!"
+        }
+        else{
+             checkResult.textContent="u have NOT been subscried!"
+        }
+        if(visaBtn.checked){
+            radioResult.textContent="U choose VISA !!"
+        }
+        else if (paypalBtn.checked){
+            radioResult.textContent="U choose PAYPAL !!"
+        }
+        else if (mastercardBtn.checked){
+        radioResult.textContent="u choose MASTERCARD !!"
+        }
+        else(
+                    radioResult.textContent="u DONT choose Any CARD!!"
+
+        )
+      }
+    </script>
+  </body>
+</html>

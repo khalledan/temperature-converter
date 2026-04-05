@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background: #f2dada;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 300px;
+        height: 350px;
+        background-color: #e9e2e2;
+        box-shadow: #b9b7b7 5px 5px 10px;
+        border-radius: 5px;
+      }
+      .container h2 {
+        color: #07b284;
+      }
+      #myButton {
+        background-color: #e00707;
+        color: white;
+        font-size: 1.5em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Temperature conversion :</h2>
+      <input id="myInput" type="number" value="0" /> <br />
+
+      <div>
+        <input id="cToF" type="radio" name="radios" />
+        <label for="cToF">Celsius→Fahrenheit</label><br />
+      </div>
+
+      <div>
+        <input id="fToC" type="radio" name="radios" />
+        <label for="fToC">Fahrenheit→Celsius</label><br /><br />
+      </div>
+
+      <input type="button" value="submit " id="myButton" />
+      <h3 id="Result"></h3>
+    </div>
+
+    <script>
+      const myButton = document.getElementById("myButton");
+      const cToF = document.getElementById("cToF");
+      const fToC = document.getElementById("fToC");
+
+      const Result = document.getElementById("Result");
+
+      myButton.onclick = function () {
+        let myInput = document.getElementById("myInput").value;
+        myInput = Number(myInput);
+        if (cToF.checked) {
+          let result = myInput * 1.8 + 32;
+          Result.textContent = `The Result:    
+           ${result} °F`;
+
+          Result.textContent = result;
+        } else if (fToC.checked) {
+          result = (myInput - 32) / 1.8;
+          result = Math.floor(result);
+          Result.textContent = `The Result: ${result} °C`;
+        } else {
+          Result.textContent = "Please enter a number an check a radio";
+        }
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form action="">
+      <label id="myLabel" for="myInput">Guess a Number</label> <br />
+      <input type="text" name="" id="myInput" /><br /><br />
+      <input type="button" name="" id="mySubmit" value="submit" />
+    </form>
+
+    <h2 id="myh2"></h2>
+
+    <script>
+      const min = 1;
+      const max = 100;
+      const random = Math.floor(Math.random() * (max - min + 1) + min);
+      const mySubmit = document.getElementById("mySubmit");
+      const myInput = document.getElementById("myInput");
+      const myh2 = document.getElementById("myh2");
+      const myLabel = document.getElementById("myLabel");
+      let attemt = 0;
+      let guess;
+      let running = true;
+
+      myLabel.textContent = `Guess a number between ${min} and ${max} -_-`;
+      mySubmit.onclick = function () {
+        if (running) {
+          guess = myInput.value;
+          guess = Number(guess);
+
+          if (isNaN(guess)) {
+            myh2.textContent = "Enter a valid number";
+          } else if (guess > max || guess < min) {
+            myh2.textContent = "Enter a valid number";
+          } else {
+            attemt++;
+            if (random > guess) {
+              myh2.textContent = "Too low !! Try Again .";
+            } else if (random < guess) {
+              myh2.textContent = "Too high !! Try Again .";
+            } else {
+              myh2.textContent = `Correct !! the chossen number is ${guess}.. u try ${attemt} attempts.`;
+              running = false;
+            }
+          }
+        }
+      };
+    </script>
+  </body>
+</html>
