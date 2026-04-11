@@ -1,0 +1,4 @@
+ body{ display: flex; justify-content: center; flex-direction: column; align-items: center; background: #cbd7b3;}
+        #countlabel{font-size: 10em; font-family:  Helvetica, sans-serif;  display: block;}
+        div {display: flex; justify-content: center;}
+        div button{ padding: 5px; margin: 5px; background:  aqua; border-radius: 5px} div button:hover{background: rgb(83, 216, 216); animation: background 1ms;}

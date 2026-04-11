@@ -1,0 +1,26 @@
+body {
+  background: #f2dada;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 300px;
+  height: 350px;
+  background-color: #e9e2e2;
+  box-shadow: #b9b7b7 5px 5px 10px;
+  border-radius: 5px;
+}
+.container h2 {
+  color: #07b284;
+}
+#myButton {
+  background-color: #e00707;
+  color: white;
+  font-size: 1.5em;
+}
